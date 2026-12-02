@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<script>
+  (function() {
+    var base = '/dextro-preview';
+    if (window.location.pathname.startsWith(base)) {
+      var origCreate = document.createElement;
+      document.createElement = function(tag, opts) {
+        var el = origCreate.call(document, tag, opts);
+        var lower = tag.toLowerCase();
+        if (lower === 'img' || lower === 'video' || lower === 'source' || lower === 'link') {
+          var origSetAttr = el.setAttribute;
+          el.setAttribute = function(name, val) {
+            if ((name === 'src' || name === 'poster' || name === 'href') && typeof val === 'string' && val.startsWith('/') && !val.startsWith(base) && !val.startsWith('//')) {
+              val = base + val;
+            }
+            return origSetAttr.call(el, name, val);
+          };
+          if (lower === 'img' || lower === 'video') {
+            var prop = lower === 'img' ? 'src' : 'poster';
+            var srcVal = '';
+            Object.defineProperty(el, prop, {
+              set: function(val) {
+                if (typeof val === 'string' && val.startsWith('/') && !val.startsWith(base) && !val.startsWith('//')) {
+                  val = base + val;
+                }
+                srcVal = val;
+                el.setAttribute(prop, val);
+              },
+              get: function() {
+                return el.getAttribute(prop) || srcVal;
+              }
+            });
+          }
+        }
+        return el;
+      };
+      var OrigImg = window.Image;
+      if (OrigImg) {
+        window.Image = function(w, h) {
+          var img = new OrigImg(w, h);
+          var cur = '';
+          Object.defineProperty(img, 'src', {
+            set: function(val) {
+              if (typeof val === 'string' && val.startsWith('/') && !val.startsWith(base) && !val.startsWith('//')) {
+                val = base + val;
+              }
+              cur = val;
+              img.setAttribute('src', val);
+            },
+            get: function() {
+              return img.getAttribute('src') || cur;
+            }
+          });
+          return img;
+        };
+      }
+      var origFetch = window.fetch;
+      if (origFetch) {
+        window.fetch = function(url, init) {
+          if (typeof url === 'string' && url.startsWith('/') && !url.startsWith(base) && !url.startsWith('//')) {
+            url = base + url;
+          }
+          return origFetch.call(window, url, init);
+        };
+      }
+    }
+  })();
+</script>
+  <meta charset="utf-8" />
+  <title>Dextro Campus - Educational ERP & Digital Solutions</title>
+  <meta
+    content="Dextro Campus empowers educational institutions with state-of-the-art school management systems, ERP, and bespoke web apps."
+    name="description" />
+  <meta content="Dextro Campus - Educational ERP & Digital Solutions" property="og:title" />
+  <meta
+    content="Dextro Campus empowers educational institutions with state-of-the-art school management systems, ERP, and bespoke web apps."
+    property="og:description" />
+  <meta content="Dextro Campus - Educational ERP & Digital Solutions" property="twitter:title" />
+  <meta
+    content="Dextro Campus empowers educational institutions with state-of-the-art school management systems, ERP, and bespoke web apps."
+    property="twitter:description" />
+  <meta property="og:type" content="website" />
+  <meta content="summary_large_image" name="twitter:card" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <link rel="icon" type="image/png" href="/dextro-preview/logo.png" />
+
+  <link href="https://fonts.googleapis.com/" rel="preconnect" />
+  <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin="anonymous" />
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
+  <script
+    type="text/javascript">typeof WebFont !== "undefined" && WebFont.load({ google: { families: ["Open Sans:300,300italic,400,400italic,600,600italic,700,700italic,800,800italic", "Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic", "Poppins:300,regular,500,600,700", "DM Sans:regular,500", "DM Sans:700"] } });</script>
+  <style>
+    .page-wrapper {
+      opacity: 1;
+      overflow-x: clip;
+      max-width: 100%;
+      width: 100%;
+      position: relative;
+    }
+
+    .main-wrapper {
+      overflow-x: clip;
+      max-width: 100%;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Exact from original zenda.com inline styles */
+    .swiper-slide {
+      transform: scale(0.9) !important;
+    }
+
+    .swiper-slide.is-active {
+      transform: scale(1) !important;
+    }
+
+    /* Google Translate CSS Fixes */
+    body {
+      top: 0 !important;
+      position: static !important;
+    }
+    .skiptranslate iframe,
+    .goog-te-banner-frame.skiptranslate {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      width: 0 !important;
+    }
+    /* Hide the tooltip on hover */
+    .goog-tooltip, .goog-tooltip:hover {
+      display: none !important;
+    }
+    .goog-text-highlight {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+  </style>
+  <script>
+    let deviceId = localStorage.getItem("device_id");
+
+    if (!deviceId) {
+        deviceId = "dev-" + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem("device_id", deviceId);
+    }
+
+    fetch("https://dextro-online.com/dextro.co.in/API/visitor.php?action=visit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ device_id: deviceId })
+    }).catch(e => console.error("Visitor tracking failed", e));
+  </script>
+  <script type="module" crossorigin src="/dextro-preview/assets/index-DA75UWd8.js"></script>
+  <link rel="stylesheet" crossorigin href="/dextro-preview/assets/index-B2-tm8xv.css">
+</head>
+
+<body>
+  <!-- REQUIRED HIDDEN ELEMENT FOR GOOGLE TRANSLATE -->
+  <div id="google_translate_element" style="display:none"></div>
+  <div id="root"></div>
+  <!-- REQUIRED SCRIPT FOR GOOGLE TRANSLATE -->
+  <script src="/dextro-preview/google-translate-script.js"></script>
+</body>
+
+</html>
